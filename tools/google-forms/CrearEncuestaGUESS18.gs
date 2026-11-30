@@ -28,11 +28,13 @@
 const CONFIG = {
   titulo: 'RocketShift — Encuesta de experiencia de juego (GUESS-18)',
   versionJuego: '0.1.0',
+  /** Niveles del juego (pregunta "¿Hasta qué nivel llegaste?"). */
+  niveles: 3,
   /**
    * RocketShift es de un solo jugador. Los autores de GUESS permiten omitir dimensiones que no
    * aplican al juego. Ponlo en false para quitar los 2 ítems de Conectividad social.
    */
-  incluirConectividadSocial: true,
+  incluirConectividadSocial: false,
   /** Muestra el enunciado original en inglés debajo de cada ítem. */
   mostrarTextoOriginal: false,
   /** Mezcla el orden de las preguntas (el paper lo permite). Afecta a todas las secciones del formulario. */
@@ -172,7 +174,7 @@ function crearEncuesta() {
     .setChoiceValues(['Menos de 15 minutos', 'De 15 a 30 minutos', 'De 30 a 60 minutos', 'Más de 1 hora'])
     .setRequired(true);
 
-  const niveles = Array.from({ length: 9 }, (_, i) => `Nivel ${i + 1}`).concat('Completé los 9 niveles');
+  const niveles = Array.from({ length: CONFIG.niveles }, (_, i) => `Nivel ${i + 1}`).concat(`Completé los ${CONFIG.niveles} niveles`);
   form.addListItem().setTitle('¿Hasta qué nivel llegaste?').setChoiceValues(niveles).setRequired(true);
 
   form

@@ -4,11 +4,13 @@
  * Si un enlace está vacío (''), la landing muestra el botón como "Próximamente".
  */
 
+export const LEVELS = 3;
+
 export const site = {
   name: 'RocketShift',
   tagline: 'Pilota tu nave entre meteoritos y agujeros negros hasta llegar a la base.',
   description:
-    'RocketShift es un juego de naves en 2.5D hecho en Unity: 9 niveles, vuelo con inercia y un entorno espacial vivo. Descárgalo gratis y ayúdanos respondiendo la encuesta de experiencia GUESS-18.',
+    `RocketShift es un juego de naves en 2.5D hecho en Unity: ${LEVELS} niveles, vuelo con inercia y un entorno espacial vivo. Descárgalo gratis y ayúdanos respondiendo la encuesta de experiencia GUESS-18.`,
   /** URL pública final (Vercel). Se usa para metadatos y redes sociales. */
   url: 'https://rocketshift.vercel.app',
   lang: 'es',
@@ -17,7 +19,7 @@ export const site = {
 export const game = {
   /** Debe coincidir con PlayerSettings > Version del proyecto de Unity. */
   version: '0.1.0',
-  levels: 9,
+  levels: LEVELS,
   engine: 'Unity 6',
 };
 
@@ -34,7 +36,9 @@ export const download = {
 
 export const survey = {
   /** Enlace público del Google Form (termina en /viewform). Vacío = "Próximamente". */
-  formUrl: '',
+  formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScfZS11tTmCOwMaVlFmYB6xbk5ZB8PG-8cHDUS4oFH27mhLlg/viewform',
+  /** Debe coincidir con incluirConectividadSocial del Apps Script (RocketShift es de un jugador). */
+  includeSocial: false,
   /** Duración aproximada según el paper de GUESS-18. */
   minutes: '3–5',
 };
@@ -50,7 +54,8 @@ export const screenshots: { src: string; alt: string }[] = [
 ];
 
 export const team = {
-  /** Nombres que aparecen en el pie de página. */
+  name: 'Two Cats',
+  /** Integrantes (opcional). Si la lista está vacía, solo se muestra el nombre del equipo. */
   members: [] as string[],
   context: 'Proyecto académico de desarrollo de videojuegos',
 };

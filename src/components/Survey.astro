@@ -4,7 +4,8 @@ import { survey, surveyEmbedUrl } from '../config';
 const dimensions = [
   'Usabilidad', 'Narrativa', 'Inmersión', 'Disfrute', 'Libertad creativa',
   'Audio', 'Gratificación personal', 'Conectividad social', 'Estética visual',
-];
+].filter((d) => survey.includeSocial || d !== 'Conectividad social');
+const itemCount = dimensions.length * 2;
 ---
 
 <section id="encuesta" class="section">
@@ -14,7 +15,7 @@ const dimensions = [
       <h2 class="text-3xl font-bold sm:text-4xl">¿Ya jugaste? Cuéntanos qué te pareció</h2>
       <p class="mt-4 text-lg text-dim">
         Usamos el cuestionario <strong class="text-star">GUESS-18</strong>, una escala validada para medir la experiencia
-        de usuario en videojuegos. Son 18 afirmaciones que se responden del 1 al 7 y toma unos{' '}
+        de usuario en videojuegos. Son {itemCount} afirmaciones que se responden del 1 al 7 y toma unos{' '}
         <strong class="text-star">{survey.minutes} minutos</strong>.
       </p>
       <p class="mt-4 text-sm text-dim">Es anónima: no pedimos tu nombre ni tu correo.</p>
