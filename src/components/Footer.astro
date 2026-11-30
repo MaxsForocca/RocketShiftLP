@@ -1,0 +1,17 @@
+---
+import { site, team, game } from '../config';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line/60">
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 text-sm text-dim sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <div class="flex items-center gap-2">
+      <img src="/favicon.svg" alt="" width="22" height="22" />
+      <span class="font-display font-semibold text-star">{site.name}</span>
+      <span>· v{game.version}</span>
+    </div>
+    <p>
+      {team.context}{team.members.length > 0 && <> · {team.members.join(', ')}</>} · © {year}
+    </p>
+  </div>
+</footer>

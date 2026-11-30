@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Paleta espacial */
+  --color-void: #05070f;        /* fondo */
+  --color-deep: #0b1020;        /* superficies */
+  --color-panel: #111832;       /* tarjetas */
+  --color-line: #232c4d;        /* bordes */
+  --color-star: #e8ecff;        /* texto principal */
+  --color-dim: #9aa3c7;         /* texto secundario */
+  --color-thrust: #ff7a29;      /* acento: llama del propulsor */
+  --color-thrust-soft: #ffb46b;
+  --color-ion: #4fd8ff;         /* acento secundario: luz de la nave / meta */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-void text-star font-sans antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ion;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-semibold transition
+    duration-200 select-none;
+}
+@utility btn-primary {
+  @apply btn bg-thrust text-void shadow-[0_0_24px_-4px_var(--color-thrust)] hover:bg-thrust-soft;
+}
+@utility btn-ghost {
+  @apply btn border border-line text-star hover:border-ion hover:text-ion;
+}
+@utility btn-disabled {
+  @apply btn cursor-not-allowed border border-dashed border-line text-dim;
+}
+@utility section {
+  @apply mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 md:py-28;
+}
+@utility eyebrow {
+  @apply mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-ion;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-panel/70 p-6 backdrop-blur-sm;
+}
+@utility kbd {
+  @apply inline-flex h-12 w-12 items-center justify-center rounded-lg border border-line border-b-4
+    bg-deep font-display text-lg font-bold text-star;
+}
+
+/* Aparición al hacer scroll (ver Base.astro) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; }
+}

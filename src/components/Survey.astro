@@ -1,0 +1,59 @@
+---
+import { survey, surveyEmbedUrl } from '../config';
+
+const dimensions = [
+  'Usabilidad', 'Narrativa', 'Inmersión', 'Disfrute', 'Libertad creativa',
+  'Audio', 'Gratificación personal', 'Conectividad social', 'Estética visual',
+];
+---
+
+<section id="encuesta" class="section">
+  <div class="grid gap-12 md:grid-cols-2">
+    <div class="reveal">
+      <p class="eyebrow">Encuesta de experiencia</p>
+      <h2 class="text-3xl font-bold sm:text-4xl">¿Ya jugaste? Cuéntanos qué te pareció</h2>
+      <p class="mt-4 text-lg text-dim">
+        Usamos el cuestionario <strong class="text-star">GUESS-18</strong>, una escala validada para medir la experiencia
+        de usuario en videojuegos. Son 18 afirmaciones que se responden del 1 al 7 y toma unos{' '}
+        <strong class="text-star">{survey.minutes} minutos</strong>.
+      </p>
+      <p class="mt-4 text-sm text-dim">Es anónima: no pedimos tu nombre ni tu correo.</p>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+        {survey.formUrl ? (
+          <a href={survey.formUrl} class="btn-primary" target="_blank" rel="noopener" data-event="survey">
+            Abrir la encuesta
+          </a>
+        ) : (
+          <span class="btn-disabled" aria-disabled="true">Encuesta disponible próximamente</span>
+        )}
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h3 class="font-semibold">Qué mide</h3>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {dimensions.map((d) => (
+          <li class="rounded-full border border-line bg-deep px-3 py-1 text-sm text-dim">{d}</li>
+        ))}
+      </ul>
+      <p class="mt-6 text-xs leading-relaxed text-dim">
+        Keebler, J. R., Shelstad, W. J., Smith, D. C., Chaparro, B. S. y Phan, M. H. (2020). Validation of the GUESS-18:
+        A Short Version of the Game User Experience Satisfaction Scale (GUESS). <em>Journal of Usability Studies</em>,
+        16(1), 49–62.
+      </p>
+    </div>
+  </div>
+
+  {surveyEmbedUrl && (
+    <details class="reveal mt-10 rounded-2xl border border-line bg-panel/50">
+      <summary class="cursor-pointer px-6 py-4 font-semibold hover:text-ion">Responder aquí mismo</summary>
+      <iframe
+        src={surveyEmbedUrl}
+        title="Encuesta GUESS-18 de RocketShift"
+        loading="lazy"
+        class="h-[80vh] w-full rounded-b-2xl bg-white"
+      >Cargando…</iframe>
+    </details>
+  )}
+</section>

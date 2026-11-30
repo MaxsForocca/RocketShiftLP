@@ -1,0 +1,52 @@
+---
+/** Nave ilustrada en SVG con llama animada. Temporal hasta tener arte oficial del juego. */
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<svg class={`ship ${className}`} viewBox="0 0 240 120" role="img" aria-label="Nave de RocketShift">
+  <defs>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4778" />
+      <stop offset="0.5" stop-color="#1c2547" />
+      <stop offset="1" stop-color="#0e1430" />
+    </linearGradient>
+    <radialGradient id="flame" cx="1" cy="0.5" r="1">
+      <stop offset="0" stop-color="#fff4d6" />
+      <stop offset="0.35" stop-color="#ffb46b" />
+      <stop offset="1" stop-color="#ff7a29" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g class="flame">
+    <path d="M30 48 Q-14 60 30 72 Z" fill="url(#flame)" />
+  </g>
+  <rect x="28" y="49" width="14" height="22" rx="3" fill="#2a3360" />
+  <path d="M72 42 L46 12 Q58 10 108 42 Z" fill="#26305a" stroke="#4fd8ff" stroke-opacity="0.35" />
+  <path d="M72 78 L46 108 Q58 110 108 78 Z" fill="#1a2246" stroke="#4fd8ff" stroke-opacity="0.25" />
+  <path d="M40 42 L150 42 Q205 46 222 60 Q205 74 150 78 L40 78 Z" fill="url(#hull)" stroke="#4fd8ff" stroke-opacity="0.4" />
+  <path d="M58 60 L146 60" stroke="#ff7a29" stroke-width="2.5" stroke-linecap="round" />
+  <ellipse cx="172" cy="55" rx="20" ry="8" fill="#4fd8ff" fill-opacity="0.85" />
+  <ellipse cx="177" cy="52.5" rx="8" ry="2.5" fill="#e8ecff" fill-opacity="0.7" />
+</svg>
+
+<style>
+  .ship {
+    animation: hover 5s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgb(79 216 255 / 0.18));
+  }
+  .flame {
+    transform-origin: 30px 60px;
+    animation: flicker 0.12s ease-in-out infinite alternate;
+  }
+  @keyframes hover {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(1.5deg); }
+  }
+  @keyframes flicker {
+    from { transform: scaleX(0.85) scaleY(0.95); opacity: 0.85; }
+    to { transform: scaleX(1.1) scaleY(1.02); opacity: 1; }
+  }
+</style>

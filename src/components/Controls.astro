@@ -1,0 +1,40 @@
+---
+const keys = [
+  { keys: ['A', 'D'], label: 'Retroceder / Avanzar', text: 'Impulsa la nave hacia adelante o frena.' },
+  { keys: ['W', 'S'], label: 'Inclinar', text: 'Sube o baja la nariz de la nave para esquivar.' },
+];
+---
+
+<section id="controles" class="section">
+  <div class="grid items-center gap-12 md:grid-cols-2">
+    <div class="reveal">
+      <p class="eyebrow">Cómo jugar</p>
+      <h2 class="text-3xl font-bold sm:text-4xl">Fácil de aprender, difícil de dominar</h2>
+      <p class="mt-4 text-lg text-dim">
+        Usa el teclado para pilotar. Cuando llegues a la base de meta, quédate sobre ella{' '}
+        <strong class="text-star">3 segundos</strong> hasta que se ilumine para completar el nivel.
+      </p>
+    </div>
+
+    <ul class="grid gap-4">
+      {keys.map((k) => (
+        <li class="card reveal flex items-center gap-5">
+          <div class="flex shrink-0 gap-2">
+            {k.keys.map((key) => <kbd class="kbd">{key}</kbd>)}
+          </div>
+          <div>
+            <p class="font-semibold">{k.label}</p>
+            <p class="text-sm text-dim">{k.text}</p>
+          </div>
+        </li>
+      ))}
+      <li class="card reveal flex items-center gap-5">
+        <span class="kbd w-26! shrink-0 border-ion/60 text-ion" aria-hidden="true">3 s</span>
+        <div>
+          <p class="font-semibold">Base de meta</p>
+          <p class="text-sm text-dim">Mantente dentro hasta que cambie de color. Si sales, el contador se reinicia.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

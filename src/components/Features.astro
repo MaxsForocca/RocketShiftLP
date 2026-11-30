@@ -1,0 +1,52 @@
+---
+import { game } from '../config';
+
+// Basado en las mecánicas reales del proyecto de Unity (ver Documentacion_Tecnica.md).
+const features = [
+  {
+    title: `${game.levels} niveles progresivos`,
+    text: 'Completa un nivel para desbloquear el siguiente. Tu progreso se guarda automáticamente.',
+    icon: 'M4 20h4v-6H4v6Zm6 0h4V9h-4v11Zm6 0h4V4h-4v16Z',
+  },
+  {
+    title: 'Vuelo con inercia',
+    text: 'La nave se inclina y rebota con una física de resorte: cada maniobra se siente con peso.',
+    icon: 'M3 12c3-6 6-6 9 0s6 6 9 0',
+  },
+  {
+    title: 'Un espacio vivo',
+    text: 'Meteoritos que deambulan, asteroides en órbita y agujeros negros que giran a tu alrededor.',
+    icon: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-9 4c0-1.7 4-3 9-3s9 1.3 9 3-4 3-9 3-9-1.3-9-3Z',
+  },
+  {
+    title: 'Power-ups',
+    text: 'Recoge potenciadores que cambian el tamaño de tu nave para pasar por donde antes no cabías.',
+    icon: 'M13 2 4 14h7l-1 8 9-12h-7l1-8Z',
+  },
+];
+---
+
+<section id="juego" class="section">
+  <div class="reveal max-w-2xl">
+    <p class="eyebrow">El juego</p>
+    <h2 class="text-3xl font-bold sm:text-4xl">Llega a la base de meta y mantente ahí</h2>
+    <p class="mt-4 text-lg text-dim">
+      Cada nivel es un recorrido por el espacio. Esquiva obstáculos, controla la inclinación de tu nave y
+      aterriza en la base para completar la misión.
+    </p>
+  </div>
+
+  <ul class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    {features.map((f) => (
+      <li class="card reveal transition hover:border-ion/60">
+        <span class="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-ion/10 text-ion">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d={f.icon} stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <h3 class="text-lg font-semibold">{f.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-dim">{f.text}</p>
+      </li>
+    ))}
+  </ul>
+</section>

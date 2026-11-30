@@ -1,0 +1,39 @@
+---
+import Ship from './Ship.astro';
+import { site, game } from '../config';
+---
+
+<section id="inicio" class="relative pt-16">
+  <!-- Brillos de fondo: recortados en X, con margen inferior para que no se corten de golpe -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -bottom-60 overflow-hidden">
+    <div class="absolute -right-40 top-10 h-[520px] w-[520px] rounded-full bg-ion/10 blur-3xl"></div>
+    <div class="absolute -left-32 bottom-40 h-[360px] w-[360px] rounded-full bg-thrust/10 blur-3xl"></div>
+  </div>
+
+  <div class="section relative grid items-center gap-12 pt-20! md:grid-cols-2 md:pt-28!">
+    <div>
+      <p class="eyebrow">Versión {game.version} · {game.engine}</p>
+      <h1 class="text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-7xl">
+        Rocket<span class="text-thrust">Shift</span>
+      </h1>
+      <p class="mt-6 max-w-md text-lg text-dim sm:text-xl">{site.tagline}</p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="#descarga" class="btn-primary">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Descargar gratis
+        </a>
+        <a href="#encuesta" class="btn-ghost">Responder la encuesta</a>
+      </div>
+      <dl class="mt-12 flex gap-10 text-sm">
+        <div><dt class="text-dim">Niveles</dt><dd class="font-display text-2xl font-bold">{game.levels}</dd></div>
+        <div><dt class="text-dim">Vista</dt><dd class="font-display text-2xl font-bold">2.5D</dd></div>
+        <div><dt class="text-dim">Precio</dt><dd class="font-display text-2xl font-bold">Gratis</dd></div>
+      </dl>
+    </div>
+    <div class="relative">
+      <Ship class="mx-auto w-full max-w-lg" />
+    </div>
+  </div>
+</section>

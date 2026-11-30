@@ -1,0 +1,56 @@
+---
+import { download, game, site } from '../config';
+
+const steps = [
+  'Descarga el archivo .zip.',
+  'Haz clic derecho y elige "Extraer todo".',
+  `Abre la carpeta y ejecuta ${download.executable}.`,
+];
+---
+
+<section id="descarga" class="section">
+  <div class="card reveal relative overflow-hidden p-6! sm:p-12!">
+    <div aria-hidden="true" class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-thrust/15 blur-3xl"></div>
+
+    <div class="relative grid gap-10 md:grid-cols-[1.2fr_1fr]">
+      <div>
+        <p class="eyebrow">Descarga</p>
+        <h2 class="text-3xl font-bold sm:text-4xl">Juega {site.name} gratis</h2>
+        <p class="mt-4 text-dim">
+          Versión <strong class="text-star">{game.version}</strong> · {download.platform}
+          {download.size && <> · {download.size}</>}
+        </p>
+
+        <div class="mt-8">
+          {download.url ? (
+            <a href={download.url} class="btn-primary" target="_blank" rel="noopener" data-event="download">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Descargar para Windows
+            </a>
+          ) : (
+            <span class="btn-disabled" aria-disabled="true">Descarga disponible próximamente</span>
+          )}
+          <p class="mt-3 text-xs text-dim">Alojado en {download.host}.</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="font-semibold">Instalación</h3>
+        <ol class="mt-4 space-y-3 text-sm text-dim">
+          {steps.map((s, i) => (
+            <li class="flex gap-3">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ion/15 text-xs font-bold text-ion">{i + 1}</span>
+              <span>{s}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-6 rounded-xl border border-line bg-deep/60 p-4 text-xs leading-relaxed text-dim">
+          <strong class="text-star">¿Windows muestra "Windows protegió su PC"?</strong> Es normal en juegos independientes
+          sin firma digital. Haz clic en <em>Más información</em> → <em>Ejecutar de todas formas</em>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
