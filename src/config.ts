@@ -24,7 +24,7 @@ export const site = {
   description:
     `RocketShift es un juego de naves en 2.5D hecho en Unity: ${LEVELS} niveles, drones, torretas láser, misiles y una nave que cambia de tamaño. Descárgalo gratis y ayúdanos respondiendo la encuesta de experiencia GUESS-18.`,
   /** URL pública final (Vercel). Se usa para metadatos y redes sociales. */
-  url: 'https://rocketshift.vercel.app',
+  url: 'https://rocket-shift-lp.vercel.app',
   lang: 'es',
 };
 
