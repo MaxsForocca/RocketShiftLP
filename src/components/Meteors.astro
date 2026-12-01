@@ -1,0 +1,60 @@
+---
+/**
+ * Meteoritos flotantes decorativos (modelos del juego renderizados desde Unity).
+ * `set` elige una composición predefinida para cada sección.
+ */
+import { Image } from 'astro:assets';
+import asteroideAzul from '../assets/renders/asteroide-azul.png';
+import naranja from '../assets/renders/meteorito-naranja.png';
+import naranja2 from '../assets/renders/meteorito-naranja-2.png';
+import gris from '../assets/renders/meteorito-gris.png';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  set?: 'hero' | 'levels' | 'download';
+}
+const { set = 'hero' } = Astro.props;
+
+type Rock = { src: ImageMetadata; w: number; cls: string; dur: number; delay: number };
+
+const sets: Record<NonNullable<Props['set']>, Rock[]> = {
+  hero: [
+    { src: asteroideAzul, w: 150, cls: 'right-[4%] top-[12%] md:right-[2%] md:top-[14%]', dur: 18, delay: 0 },
+    { src: naranja, w: 70, cls: 'left-[48%] top-[18%] hidden md:block opacity-80', dur: 14, delay: -4 },
+    { src: gris, w: 90, cls: 'right-[34%] bottom-[8%] opacity-70 blur-[1px]', dur: 20, delay: -8 },
+    { src: naranja2, w: 56, cls: 'left-[6%] bottom-[6%] opacity-50 blur-[2px] hidden sm:block', dur: 16, delay: -2 },
+  ],
+  levels: [
+    { src: gris, w: 110, cls: '-left-8 top-10 opacity-60 blur-[1px] hidden md:block', dur: 22, delay: -5 },
+    { src: naranja, w: 64, cls: 'right-[6%] top-4 opacity-70', dur: 15, delay: -9 },
+  ],
+  download: [
+    { src: asteroideAzul, w: 120, cls: '-right-6 -bottom-8 opacity-70 hidden sm:block', dur: 20, delay: -3 },
+    { src: naranja2, w: 60, cls: 'right-[30%] -top-6 opacity-60 blur-[1px] hidden md:block', dur: 17, delay: -7 },
+  ],
+};
+---
+
+<div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+  {sets[set].map((r) => (
+    <Image
+      src={r.src}
+      alt=""
+      width={r.w * 2}
+      class={`meteor absolute h-auto drop-shadow-[0_8px_18px_rgb(0_0_0/0.45)] ${r.cls}`}
+      style={`width:${r.w}px; animation-duration:${r.dur}s; animation-delay:${r.delay}s`}
+    />
+  ))}
+</div>
+
+<style>
+  .meteor {
+    animation-name: drift;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(-14px, 10px) rotate(14deg); }
+  }
+</style>

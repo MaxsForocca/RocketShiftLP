@@ -1,26 +1,35 @@
 ---
+// Debe coincidir con los controles reales del juego (ShipController, DashPowerUp, ShipScaler, ScreenManager).
 const keys = [
-  { keys: ['A', 'D'], label: 'Retroceder / Avanzar', text: 'Impulsa la nave hacia adelante o frena.' },
-  { keys: ['W', 'S'], label: 'Inclinar', text: 'Sube o baja la nariz de la nave para esquivar.' },
+  { keys: ['A', 'D'], label: 'Retroceder / Avanzar', text: 'Mueve la nave hacia atrás o hacia adelante.' },
+  { keys: ['W', 'S'], label: 'Subir / Bajar', text: 'La nave se inclina al cambiar de altura para esquivar.' },
+  { keys: ['E'], label: 'Impulso', text: 'Acelera de golpe hacia adelante. 3 cargas por nivel.' },
+  { keys: ['Espacio'], label: 'Cambiar de escala', text: 'Encoge o agranda la nave (en los niveles con túneles).' },
+  { keys: ['Esc'], label: 'Pausa', text: 'Reanuda, ajusta el volumen, reinicia o vuelve al menú.' },
 ];
 ---
 
 <section id="controles" class="section">
-  <div class="grid items-center gap-12 md:grid-cols-2">
-    <div class="reveal">
+  <div class="grid items-start gap-12 md:grid-cols-[0.9fr_1.1fr]">
+    <div class="reveal md:sticky md:top-28">
       <p class="eyebrow">Cómo jugar</p>
       <h2 class="text-3xl font-bold sm:text-4xl">Fácil de aprender, difícil de dominar</h2>
       <p class="mt-4 text-lg text-dim">
-        Usa el teclado para pilotar. Cuando llegues a la base de meta, quédate sobre ella{' '}
+        Se juega con el teclado. Cuando llegues a la base de meta, quédate sobre ella{' '}
         <strong class="text-star">3 segundos</strong> hasta que se ilumine para completar el nivel.
+      </p>
+      <p class="mt-4 text-sm text-dim">
+        En la esquina inferior derecha del juego verás qué tecla usar para el impulso y la escala.
       </p>
     </div>
 
     <ul class="grid gap-4">
       {keys.map((k) => (
         <li class="card reveal flex items-center gap-5">
-          <div class="flex shrink-0 gap-2">
-            {k.keys.map((key) => <kbd class="kbd">{key}</kbd>)}
+          <div class="flex w-28 shrink-0 gap-2">
+            {k.keys.map((key) => (
+              <kbd class={`kbd ${key.length > 1 ? 'w-auto! px-3 text-sm' : ''}`}>{key}</kbd>
+            ))}
           </div>
           <div>
             <p class="font-semibold">{k.label}</p>
@@ -29,7 +38,9 @@ const keys = [
         </li>
       ))}
       <li class="card reveal flex items-center gap-5">
-        <span class="kbd w-26! shrink-0 border-ion/60 text-ion" aria-hidden="true">3 s</span>
+        <div class="flex w-28 shrink-0">
+          <span class="kbd w-auto! border-ion/60 px-3 text-ion" aria-hidden="true">3 s</span>
+        </div>
         <div>
           <p class="font-semibold">Base de meta</p>
           <p class="text-sm text-dim">Mantente dentro hasta que cambie de color. Si sales, el contador se reinicia.</p>

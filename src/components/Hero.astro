@@ -1,9 +1,10 @@
 ---
 import Ship from './Ship.astro';
-import { site, game } from '../config';
+import Meteors from './Meteors.astro';
+import { site, game, download } from '../config';
 ---
 
-<section id="inicio" class="relative pt-16">
+<section id="inicio" class="relative overflow-x-clip pt-16">
   <!-- Brillos de fondo: recortados en X, con margen inferior para que no se corten de golpe -->
   <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -bottom-60 overflow-hidden">
     <div class="absolute -right-40 top-10 h-[520px] w-[520px] rounded-full bg-ion/10 blur-3xl"></div>
@@ -11,7 +12,7 @@ import { site, game } from '../config';
   </div>
 
   <div class="section relative grid items-center gap-12 pt-20! md:grid-cols-2 md:pt-28!">
-    <div>
+    <div class="relative z-10">
       <p class="eyebrow">Versión {game.version} · {game.engine}</p>
       <h1 class="text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-7xl">
         Rocket<span class="text-thrust">Shift</span>
@@ -26,14 +27,21 @@ import { site, game } from '../config';
         </a>
         <a href="#encuesta" class="btn-ghost">Responder la encuesta</a>
       </div>
-      <dl class="mt-12 flex gap-10 text-sm">
+      <dl class="mt-12 flex flex-wrap gap-x-10 gap-y-4 text-sm">
         <div><dt class="text-dim">Niveles</dt><dd class="font-display text-2xl font-bold">{game.levels}</dd></div>
         <div><dt class="text-dim">Vista</dt><dd class="font-display text-2xl font-bold">2.5D</dd></div>
         <div><dt class="text-dim">Precio</dt><dd class="font-display text-2xl font-bold">Gratis</dd></div>
+        {download.size && (
+          <div><dt class="text-dim">Descarga</dt><dd class="font-display text-2xl font-bold">{download.size}</dd></div>
+        )}
       </dl>
     </div>
-    <div class="relative">
-      <Ship class="mx-auto w-full max-w-lg" />
+
+    <div class="relative min-h-[260px] sm:min-h-[340px]">
+      <Meteors set="hero" />
+      <div class="relative flex h-full items-center justify-center py-10">
+        <Ship class="w-full max-w-[560px]" />
+      </div>
     </div>
   </div>
 </section>

@@ -1,27 +1,32 @@
 ---
-import { game } from '../config';
+import { Image } from 'astro:assets';
+import { game, scaleShot } from '../config';
+import impulso from '../assets/hud/impulso.png';
+import encoger from '../assets/hud/encoger.jpg';
+import agrandar from '../assets/hud/agrandar.jpg';
+import estrella from '../assets/hud/estrella.png';
 
 // Basado en las mecánicas reales del proyecto de Unity (ver Documentacion_Tecnica.md).
 const features = [
   {
-    title: `${game.levels} niveles progresivos`,
-    text: 'Completa un nivel para desbloquear el siguiente. Tu progreso se guarda automáticamente.',
+    title: `${game.levels} niveles, ${game.levels} mundos`,
+    text: 'Una estación orbital, un desierto rojo y un bosque de cristal. Completa uno para desbloquear el siguiente; el progreso se guarda solo.',
     icon: 'M4 20h4v-6H4v6Zm6 0h4V9h-4v11Zm6 0h4V4h-4v16Z',
   },
   {
     title: 'Vuelo con inercia',
-    text: 'La nave se inclina y rebota con una física de resorte: cada maniobra se siente con peso.',
+    text: 'La nave acelera, frena y se inclina con cada maniobra. Controlar la velocidad es tan importante como esquivar.',
     icon: 'M3 12c3-6 6-6 9 0s6 6 9 0',
   },
   {
-    title: 'Un espacio vivo',
-    text: 'Meteoritos que deambulan, asteroides en órbita y agujeros negros que giran a tu alrededor.',
-    icon: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-9 4c0-1.7 4-3 9-3s9 1.3 9 3-4 3-9 3-9-1.3-9-3Z',
+    title: 'Enemigos que te siguen',
+    text: 'Drones que vuelan en enjambre, torretas láser que apuntan y cargan antes de disparar y misiles que predicen tu trayectoria.',
+    icon: 'M12 3v3m0 12v3M3 12h3m12 0h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',
   },
   {
-    title: 'Power-ups',
-    text: 'Recoge potenciadores que cambian el tamaño de tu nave para pasar por donde antes no cabías.',
-    icon: 'M13 2 4 14h7l-1 8 9-12h-7l1-8Z',
+    title: 'Vida y combustible',
+    text: 'Propulsar gasta combustible y los golpes restan vida. Recoge cápsulas por el camino para no quedarte varado.',
+    icon: 'M7 3h7l3 3v15H7V3Zm3 8h4m-2-2v4',
   },
 ];
 ---
@@ -31,7 +36,7 @@ const features = [
     <p class="eyebrow">El juego</p>
     <h2 class="text-3xl font-bold sm:text-4xl">Llega a la base de meta y mantente ahí</h2>
     <p class="mt-4 text-lg text-dim">
-      Cada nivel es un recorrido por el espacio. Esquiva obstáculos, controla la inclinación de tu nave y
+      Cada nivel es un recorrido de izquierda a derecha. Esquiva obstáculos y enemigos, administra tu combustible y
       aterriza en la base para completar la misión.
     </p>
   </div>
@@ -49,4 +54,127 @@ const features = [
       </li>
     ))}
   </ul>
+
+  <!-- Mecánicas destacadas: usan los mismos iconos que el HUD del juego -->
+  <div class="mt-20 grid gap-6 lg:grid-cols-[1fr_1.15fr]">
+    <div class="grid gap-6">
+      <article class="card reveal flex gap-5">
+        <div class="hud-button shrink-0" style="--tint: var(--color-thrust)">
+          <kbd class="hud-key">E</kbd>
+          <Image src={impulso} alt="" width={160} class="hud-icon" />
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold">Impulso</h3>
+          <p class="mt-2 text-sm leading-relaxed text-dim">
+            Pulsa <kbd class="kbd-inline">E</kbd> para salir disparado hacia adelante. Tienes 3 cargas por nivel: guárdalas
+            para escapar de un láser o cruzar un tramo peligroso.
+          </p>
+        </div>
+      </article>
+
+      <article class="card reveal flex gap-5">
+        <div class="hud-button scale-swap shrink-0" style="--tint: var(--color-ion)">
+          <kbd class="hud-key">ESPACIO</kbd>
+          <Image src={encoger} alt="" width={160} class="hud-icon swap-a" />
+          <Image src={agrandar} alt="" width={160} class="hud-icon swap-b" />
+        </div>
+        <div>
+          <h3 class="text-xl font-semibold">Cambio de escala</h3>
+          <p class="mt-2 text-sm leading-relaxed text-dim">
+            Con <kbd class="kbd-inline">Espacio</kbd> la nave se encoge y su área de colisión también, así que cabe por
+            aberturas por las que la nave grande no pasa. Pequeña es algo más lenta, y dentro de un túnel no puedes
+            volver a crecer.
+          </p>
+        </div>
+      </article>
+
+      <article class="card reveal flex items-center gap-5">
+        <Image src={estrella} alt="" width={128} class="h-16 w-16 shrink-0 drop-shadow-[0_0_18px_rgb(255_200_80/0.35)]" />
+        <div>
+          <h3 class="text-xl font-semibold">3 estrellas por nivel</h3>
+          <p class="mt-2 text-sm leading-relaxed text-dim">
+            Algunas están en lugares difíciles, como dentro de un túnel. Al llegar a la meta, la pantalla de victoria
+            muestra cuántas conseguiste.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <figure class="reveal relative self-center overflow-hidden rounded-2xl border border-line">
+      <Image
+        src={scaleShot.image}
+        alt={scaleShot.alt}
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 600px, 100vw"
+        class="aspect-video w-full object-cover lg:aspect-[4/3]"
+      />
+      <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-void/90 to-transparent p-5 pt-12 text-sm text-dim">
+        <strong class="text-star">Nivel 2.</strong> La abertura de la compuerta solo deja pasar a la nave pequeña.
+      </figcaption>
+    </figure>
+  </div>
 </section>
+
+<style>
+  /* Botón circular como en el HUD del juego: imagen en grises teñida con el color de acento */
+  .hud-button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    margin-top: 1rem;
+    border-radius: 9999px;
+    background: var(--tint);
+    box-shadow:
+      0 0 0 4px var(--tint),
+      0 0 0 7px var(--color-void),
+      0 0 28px -4px var(--tint);
+    isolation: isolate;
+  }
+  .hud-icon {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    object-fit: cover;
+    transform: scale(1.25);
+    clip-path: circle(40% at 50% 50%);
+    mix-blend-mode: multiply; /* el blanco toma el color del botón, el negro se conserva */
+  }
+  .hud-key {
+    position: absolute;
+    top: -1.35rem;
+    left: 50%;
+    z-index: 1;
+    translate: -50% 0;
+    padding: 0.1rem 0.6rem;
+    border: 1px solid rgb(255 255 255 / 0.5);
+    border-radius: 9999px;
+    background: var(--color-deep);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-star);
+    white-space: nowrap;
+  }
+  .kbd-inline {
+    border: 1px solid var(--color-line);
+    border-bottom-width: 2px;
+    border-radius: 0.375rem;
+    background: var(--color-deep);
+    padding: 0 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.8em;
+    color: var(--color-star);
+  }
+  /* Alterna Encoger / Agrandar como en el juego */
+  .scale-swap .swap-b { animation: swap 4s steps(1) infinite; }
+  .scale-swap .swap-a { animation: swap 4s steps(1) infinite reverse; }
+  @keyframes swap {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+</style>
