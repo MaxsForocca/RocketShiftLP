@@ -49,6 +49,24 @@ export const download = {
   executable: 'Rocket Shift.exe',
 };
 
+/**
+ * RocketShift XR: app Android con realidad aumentada (proyecto RocketShiftXR, opción secundaria de descarga).
+ * Desbloquea el Sector Infinito al escanear el menú principal del juego de PC.
+ */
+export const xr = {
+  name: 'RocketShift XR',
+  /** Enlace al APK. Vacío = "Próximamente". */
+  url: 'https://drive.google.com/file/d/1AvAEIPHtOUeXqPM_ucL99O4wTUqFL9Np/view?usp=sharing',
+  /** Dónde está alojado el APK (solo texto informativo). Vacío = no se muestra. */
+  host: 'Google Drive',
+  /** Debe coincidir con PlayerSettings > Version del proyecto RocketShiftXR. */
+  version: '1.0.0',
+  /** Minimum API Level 29 = Android 10. */
+  platform: 'Android 10 o superior',
+  /** Tamaño aproximado del APK, p. ej. '100 MB'. Vacío = no se muestra. */
+  size: '',
+};
+
 export const survey = {
   /** Enlace público del Google Form (termina en /viewform). Vacío = "Próximamente". */
   formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScfZS11tTmCOwMaVlFmYB6xbk5ZB8PG-8cHDUS4oFH27mhLlg/viewform',

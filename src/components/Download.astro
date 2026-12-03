@@ -1,11 +1,18 @@
 ---
 import Meteors from './Meteors.astro';
-import { download, game, site } from '../config';
+import { download, game, site, xr } from '../config';
 
 const steps = [
   'Descarga el archivo .zip.',
   'Haz clic derecho y elige "Extraer todo".',
   `Abre la carpeta "${download.folder}" y ejecuta ${download.executable}.`,
+];
+
+const xrSteps = [
+  'Descarga el APK en tu móvil Android.',
+  'Ábrelo y, si Android lo pide, permite instalar apps de este origen.',
+  `Abre ${xr.name} y acepta el permiso de cámara.`,
+  `Apunta la cámara al menú principal de ${site.name} en tu PC para desbloquear el Sector Infinito.`,
 ];
 ---
 
@@ -51,6 +58,57 @@ const steps = [
         <p class="mt-6 rounded-xl border border-line bg-deep/60 p-4 text-xs leading-relaxed text-dim">
           <strong class="text-star">¿Windows muestra "Windows protegió su PC"?</strong> Es normal en juegos independientes
           sin firma digital. Haz clic en <em>Más información</em> → <em>Ejecutar de todas formas</em>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Opción secundaria: la app Android con realidad aumentada -->
+  <div id="xr" class="card reveal relative mt-8 overflow-hidden p-6! sm:p-10!">
+    <div aria-hidden="true" class="absolute -left-24 -bottom-24 h-64 w-64 rounded-full bg-ion/10 blur-3xl"></div>
+
+    <div class="relative grid gap-10 md:grid-cols-[1.2fr_1fr]">
+      <div>
+        <p class="eyebrow">También en Android</p>
+        <h3 class="text-2xl font-bold sm:text-3xl">{xr.name}: el nivel secreto</h3>
+        <p class="mt-4 text-dim">
+          Un nivel infinito con realidad aumentada. Esquiva asteroides, drones y misiles, recoge estrellas y llega lo más lejos
+          que puedas. Incluye un modo historia y una galería para ver los modelos del juego en 3D.
+        </p>
+        <p class="mt-3 text-sm text-dim">
+          Versión <strong class="text-star">{xr.version}</strong> · {xr.platform}
+          {xr.size && <> · {xr.size}</>}
+        </p>
+
+        <div class="mt-8">
+          {xr.url ? (
+            <a href={xr.url} class="btn-ghost" target="_blank" rel="noopener" data-event="download-xr">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                <path d="M11 18h2" stroke-linecap="round" />
+              </svg>
+              Instalar la app XR
+            </a>
+          ) : (
+            <span class="btn-disabled" aria-disabled="true">App XR disponible próximamente</span>
+          )}
+          {xr.host && <p class="mt-3 text-xs text-dim">Archivo .apk alojado en {xr.host}.</p>}
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-semibold">Cómo jugar</h4>
+        <ol class="mt-4 space-y-3 text-sm text-dim">
+          {xrSteps.map((s, i) => (
+            <li class="flex gap-3">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ion/15 text-xs font-bold text-ion">{i + 1}</span>
+              <span>{s}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-6 rounded-xl border border-line bg-deep/60 p-4 text-xs leading-relaxed text-dim">
+          <strong class="text-star">Galería en AR:</strong> en la app, abre <em>Galería</em> → <em>Ver en AR</em> y apunta la
+          cámara a la portada de esta página para ver los modelos sobre ella.
         </p>
       </div>
     </div>
